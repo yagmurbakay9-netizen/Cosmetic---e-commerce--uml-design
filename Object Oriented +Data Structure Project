@@ -1,0 +1,82 @@
+@startuml
+' ========== CLASSES ==========
+class Customer {
+  -customerID: String
+  -name: String
+  -email: String
+  -password: String
+  -address: String
+  +register(): void
+  +login(): boolean
+  +viewProducts(): List<Product>
+  +addToCart(product: Product): void
+  +placeOrder(): Order
+}
+
+class Product {
+  -productID: String
+  -name: String
+  -brand: String
+  -category: String
+  -price: Float
+  -stock: int
+  -description: String
+  +updateStock(quantity: int): void
+  +applyDiscount(percent: Float): void
+}
+
+class Cart {
+  -cartID: String
+  -items: List<CartItem>
+  +addItem(product: Product, quantity: int): void
+  +removeItem(product: Product): void
+  +calculateTotal(): Float
+}
+
+class CartItem {
+  -product: Product
+  -quantity: int
+  +getSubtotal(): Float
+}
+
+class Order {
+  -orderID: String
+  -orderDate: Date
+  -status: String
+  +confirm(): void
+  +cancel(): void
+}
+
+class Payment {
+  -paymentID: String
+  -paymentDate: Date
+  -amount: Float
+  -paymentMethod: String
+  -paymentStatus: String
+  +processPayment(): boolean
+}
+
+class Review {
+  -reviewID: String
+  -rating: int
+  -comment: String
+  +submitReview(): void
+}
+
+class Category {
+  -categoryID: String
+  -name: String
+  -description: String
+}
+
+' ========== RELATIONSHIPS ==========
+Customer "1" -- "1" Cart : owns >
+Customer "1" -- "0..*" Order : places >
+Customer "1" -- "0..*" Review : writes >
+Cart "1" -- "0..*" CartItem : contains >
+CartItem "1" -- "1" Product : refers to >
+Order "1" -- "1" Payment : paid by >
+Order "1" -- "0..*" Product : includes >
+Product "1" -- "1" Category : belongs to >
+Review "1" -- "1" Product : for >
+@enduml
